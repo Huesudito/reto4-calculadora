@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora básica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Calculadora básica</h1>
+
+    <div class="calculadora">
+        <input type="text" id="pantalla" disabled>
+
+        <div class="botones">
+            <button onclick="agregar('7')">7</button>
+            <button onclick="agregar('8')">8</button>
+            <button onclick="agregar('9')">9</button>
+            <button onclick="operacion('/')">÷</button>
+
+            <button onclick="agregar('4')">4</button>
+            <button onclick="agregar('5')">5</button>
+            <button onclick="agregar('6')">6</button>
+            <button onclick="operacion('*')">×</button>
+
+            <button onclick="agregar('1')">1</button>
+            <button onclick="agregar('2')">2</button>
+            <button onclick="agregar('3')">3</button>
+            <button onclick="operacion('-')">−</button>
+
+            <button onclick="agregar('0')">0</button>
+            <button id="limpiar" onclick="limpiar()">Clear</button>
+            <button id="resultado" onclick="resultado()">=</button>
+            <button onclick="operacion('+')">+</button>
+        </div>
+    </div>
+
+<script>
+let valorActual = '';
+let operador = '';
+let valorAnterior = '';
+
+function agregar(numero) {
+    valorActual += numero;
+    document.getElementById("pantalla").value = valorActual;
+}
+
+function operacion(op) {
+    operador = op;
+    valorAnterior = valorActual;
+    valorActual = '';
+}
+
+function resultado() {
+    let resultado;
+    let num1 = parseFloat(valorAnterior);
+    let num2 = parseFloat(valorActual);
+
+    if (operador === '+') resultado = num1 + num2;
+    if (operador === '-') resultado = num1 - num2;
+    if (operador === '*') resultado = num1 * num2;
+    if (operador === '/') resultado = num1 / num2;
+
+    document.getElementById("pantalla").value = resultado;
+    valorActual = resultado.toString();
+}
+
+function limpiar() {
+    valorActual = '';
+    valorAnterior = '';
+    operador = '';
+    document.getElementById("pantalla").value = '';
+}
+</script>
+
+</body>
+</html>
